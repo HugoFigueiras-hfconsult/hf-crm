@@ -19,10 +19,10 @@ Kein klassisches CRM, sondern eine Datenbank, die verknüpft und sich merkt.
 | Werkzeug | Wofür | Stand |
 |---|---|---|
 | Connector **HF-CRM** (`https://mcp.hf-consult.de/mcp`) | Datenbank: `describe_entities`, `read_records`, `create_record`, `update_record`, `aggregate_records`. **Kein Löschen, keine Tabellen anlegen** | ✅ verbunden (nur Platzhalter-Entity, Schema fehlt) |
-| Connector **Microsoft 365** | OneDrive/SharePoint: lesen, suchen, Ordner anlegen, verschieben, umbenennen, hochladen. Outlook: Kalender, Mail-**Entwürfe**. Teams | in claude.ai verbunden. ✅ 2026-11-25 mit echten Daten genutzt (Mails/Anhänge lesen, Ordner anlegen). Upload nur bis 1 MB |
+| Connector **Microsoft 365** | OneDrive/SharePoint: lesen, suchen, Ordner anlegen, verschieben, umbenennen, hochladen. Outlook: Kalender, Mail-**Entwürfe**. Teams | in claude.ai verbunden. ✅ 2026-11-25 mit echten Daten genutzt (Mails/Anhänge lesen, Ordner anlegen, Profile schreiben, Antwort-Entwürfe ohne Anhänge). Text-Upload bis 1 MB, PDFs per Browser (`agent/arbeitsweise.md` Abschnitt 5) |
 | Websuche | Themen-Radar (Markt, Gesetzesänderungen) | verfügbar |
 | Artefakte (claude.ai) | **ein** dauerhaftes Artefakt je Mandant, Hugo präsentiert es per Bildschirmfreigabe, ersetzt die VVO-Präsentation | Konzept (`docs/10-mandanten-artefakt.md`), Vorlage v1 mit Testdaten: `dashboard/mandant-vorlage.html` (Hugo prüft) |
-| **Claude in Chrome** (Browser-Erweiterung in Hugos Edge) | JDC iCRM (Interessenten anlegen), **NAFI-KFZ-Rechner** und **Morgen & Morgen** (BU) bedienen, wenn Hugo angemeldet ist und den Tab in die Tab-Gruppe des Agenten zieht. Anleitungen: Skill `.claude/skills/kfz-vergleich/SKILL.md` (Kfz), `agent/portale/jdc-mm-bu.md` (BU) | ✅ erprobt 2026-11-25 (Kfz-Wechselvergleich, BU-Vergleich mit PDF). Seit 26.11. auch: lokale Dateien (PDFs) in OneDrive hochladen über eigenes Datei-Feld + simuliertes Hineinziehen, Anleitung im Skill `kfz-vergleich` Abschnitt 10 |
+| **Claude in Chrome** (Browser-Erweiterung in Hugos Edge) | JDC iCRM (Interessenten anlegen), **NAFI-KFZ-Rechner** und **Morgen & Morgen** (BU) bedienen, wenn Hugo angemeldet ist und den Tab in die Tab-Gruppe des Agenten zieht. Anleitungen: Skills `.claude/skills/kfz-vergleich/` und `.claude/skills/bu-vergleich/`, allgemeine Tipps `agent/arbeitsweise.md` | ✅ erprobt 2026-11-25 (Kfz-Wechselvergleich, BU-Vergleich mit PDF). Seit 26.11. auch: lokale Dateien (PDFs) in OneDrive hochladen über eigenes Datei-Feld + simuliertes Hineinziehen, Anleitung im Skill `kfz-vergleich` Abschnitt 10 |
 
 **Nicht erreichbar:** JDC per API (keine Schnittstelle), FNZ-Depots (Screenshots von Kai Stettner über Hugo), Vergleichsrechner außer NAFI-KFZ (Morgen & Morgen, Franke und Bornberg, übrige JDC-Rechner noch nicht erprobt), die **VVO-Präsentation** im Konzept-Termin (der Agent liefert Hugo die Zahlen, Hugo trägt sie ein). Dort **markiert der Agent Kandidaten**, Hugo rechnet. **Über den Browser erreichbar** (seit 2026-11-25): JDC iCRM und NAFI-KFZ, siehe Claude in Chrome oben. Login, Antrag, eVB und Kündigung bleiben bei Hugo.
 
@@ -73,7 +73,9 @@ Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht�
 | Eilfälle (Frist vor dem nächsten Termin) | sofort | Aufgabe mit Fälligkeit, Formalia-Checkliste vorziehen |
 | Formalia prüfen | sobald eine Unterschrift ansteht | `docs/09-neumandant.md`, „Formalia“ |
 | **Kfz-Vergleich** (Interessent in JDC anlegen, NAFI rechnen, Vergleich speichern, Ergebnis für Hugo aufbereiten) | Unterlagen da, Frist 30.11. bzw. Beitragserhöhung | Skill `.claude/skills/kfz-vergleich/SKILL.md` |
-| **BU-Vergleich / Gegenangebot prüfen** (M&M rechnen mit gleicher Rente und gleichem Endalter, PDF, Prüfung in den Mandantenordner) | Konzept oder Gegenangebot eines Mitbewerbers | `agent/portale/jdc-mm-bu.md` |
+| **BU-Vergleich / Gegenangebot prüfen** (M&M rechnen mit gleicher Rente und gleichem Endalter, PDF, Prüfung in den Mandantenordner) | Konzept oder Gegenangebot eines Mitbewerbers | Skill `.claude/skills/bu-vergleich/SKILL.md` |
+| **Transkript fachlich prüfen** (Fehlaussagen mit Primärquelle, auch ungefragt) | nach jedem Termin mit Transkript | `agent/arbeitsweise.md` Abschnitt 7, `agent/fachwissen.md` Abschnitt 10 |
+| **Jede Mandantenaufgabe in der Hybridphase** (Profil lesen, Eingänge, rechnen, ablegen, Profil fortschreiben, Entwurf, Lernen sichern) | immer | `agent/arbeitsweise.md` Abschnitt 1 |
 
 ## 6. Regeln für den Agenten
 
@@ -84,6 +86,8 @@ Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht�
 - **VVO-Leitfäden sind verkaufsgetrieben und teils falsch** (Beratungsgespräch Stand 2018): weder Aussagen noch Formulierungen übernehmen. Richtige Sachverhalte, Zahlen 2026, Rechenregeln und Sprachregeln: **`agent/fachwissen.md`**.
 - **Transkripte immer auf fachliche Fehler prüfen**, auch ungefragt, und die Korrektur mit Primärquelle nennen (Hugo, 2026-11-25). Bekannte Fehlaussagen und die Kennzahlen für den Termin: `agent/fachwissen.md` Abschnitte 9 und 10.
 - Mails an Mandanten nur als **Entwurf**. Hugo prüft und verschickt.
+- Mails an Mandanten **schlank**: Ergebnis und dringende To-dos mit Frist. Nebenpunkte ins Profil fürs nächste Gespräch und Hugo sagen, was weggelassen wurde (Hugo, 2026-11-26).
+- Workarounds per Skript in angemeldeten Seiten (Download per `fetch`, Upload per simuliertem Hineinziehen) Hugo gegenüber offenlegen.
 - Folge-Mail nach einem Termin nur, wenn der Mandant noch Infos erwartet.
 
 **Inhalt**
@@ -107,7 +111,7 @@ Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht�
 |---|---|
 | Infrastruktur (Azure SQL, MCP-Server, Login, Domain) | ✅ läuft |
 | Connector HF-CRM | ✅ verbunden, liest nur den Platzhalter |
-| Datenbank-Schema | 🟡 v1 als Vorschlag (`db/migrations/001_init.sql`, getestet), wartet auf Hugos Freigabe |
+| Datenbank-Schema | 🟡 v1 **freigegeben** (Hugo, 25.11., Mandant = Haushalt), `db/migrations/001_init.sql` noch **nicht ausgeführt** |
 | DAB-Entities | ⬜ nach dem Schema |
 | Routinen (Vor-/Nachbereitung, wöchentlich) | ⬜ |
 | Artefakt-Vorlagen | 🟡 Mandanten-Vorlage v1 gebaut (25.11., `dashboard/`), Hugo prüft. Je Mandant nur `DATEN` und Titel tauschen (`dashboard/README.md`) |
@@ -115,12 +119,14 @@ Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht�
 | Whiteboard auslesen | ⬜ ungetestet (.whiteboard-Datei kann der M365-Connector nicht lesen, Export als Bild nötig) |
 | M365-Connector mit echten Daten | ✅ 2026-11-25: Mails + Anhänge (PDF, Bild) lesen, OneDrive-Ordner anlegen. Upload nur bis 1 MB |
 | JDC iCRM + NAFI-KFZ per Claude in Chrome | ✅ 2026-11-25/26 erprobt, als Skill `.claude/skills/kfz-vergleich/SKILL.md` |
-| Skills für den Agenten | ✅ erster Skill `kfz-vergleich` (2026-11-26). Liegen in `.claude/skills/<name>/SKILL.md`: Claude Code lädt sie im Repo automatisch, für claude.ai den Ordner als ZIP hochladen |
-| Morgen & Morgen (BU) per Claude in Chrome, PDF-Download | ✅ 2026-11-25 erprobt (`agent/portale/jdc-mm-bu.md`) |
+| Skills für den Agenten | ✅ `kfz-vergleich` (26.11.), `bu-vergleich` (08.12.). Liegen in `.claude/skills/<name>/SKILL.md`: Claude Code lädt sie im Repo automatisch, für claude.ai den Ordner als ZIP hochladen |
+| Morgen & Morgen (BU) per Claude in Chrome, PDF-Download | ✅ 2026-11-25 erprobt, als Skill `.claude/skills/bu-vergleich/SKILL.md` (seit 08.12.) |
+| Lesehilfen ohne Zusatzprogramme | ✅ `agent/tools/pdftxt.py` (PDF-Text), `agent/tools/docxtxt.py` (Word/Transkript) |
 
 ## 9. Hybridphase (bis der Agent steht)
 
-- Hugo arbeitet seine Mandanten weiter. Claude entwirft auf Zuruf im Chat (z. B. Unterlagen-Mail, Vergleichslisten, Konzeptteile).
+- Hugo arbeitet seine Mandanten weiter. Claude entwirft auf Zuruf im Chat (z. B. Unterlagen-Mail, Vergleichslisten, Konzeptteile). **Wie Claude dabei konkret arbeitet** (Grundablauf, Outlook, OneDrive, Browser, Dateien rein/raus, Fachprüfung, Berichten): `agent/arbeitsweise.md`.
+- **Offene Mandantenaufgaben** stehen nur in den Profilen im OneDrive (Abschnitt „Offene Aufgaben“). Zu Beginn eines neuen Chats alle `Profil *.md` unter `Mandanten/` lesen und fällige Punkte nennen. Mandanten ohne Profil: Hugo darauf hinweisen.
 - **Profil vorläufig als Datei** (seit 2026-11-25): Solange es kein DB-Schema gibt, schreibt Claude das Mandantenprofil als Markdown `Profil <Vorname Nachname>.md` direkt in den OneDrive-Mandantenordner. Aufbau wie das spätere `Mandant.Profil`: Kurzprofil, Beruf/Einkommen, Familie, Hobbys/Risiken, Haltung zu Finanzen, Ziele, Finanzstatus, Verträge, **Was erklärt wurde** (mit Datum), Fachhinweise, offene Aufgaben. Gesundheit nur als Handlungsfolge. Der Agent liest diese Datei **zuerst**, bevor er zu einem Mandanten arbeitet, und übernimmt sie später in die DB.
 - **Rohmaterial jetzt schon ablegen:** Transkript und Whiteboard-Bild jedes Termins in den OneDrive-Ordner des Mandanten. So kann der Agent später rückwirkend Profile aufbauen.
 - **Erster Testfall:** die erste echte Analyse (Transkript liegt bei Hugo). Sobald Schema und Nachbereitung stehen, wird sie als Erstes eingelesen.
