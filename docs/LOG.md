@@ -188,3 +188,9 @@ Chronologisch, neueste Einträge **unten**. Pro Eintrag: Datum · wer · Aktion/
 - **Agent**: Auf Hugos Wunsch Vergleichs-PDF aus NAFI erzeugt (3 ausgewählte Tarife und Marktübersicht, Download direkt in Hugos Downloads) und Ergebnis-Mail als Outlook-Entwurf (nicht gesendet). PDF-Weg und Hinweise zu Anhängen und zitierten Fotos im Skill `kfz-vergleich` ergänzt.
 - **Hugo**: Ergebnis-Mail gesendet (Carport-Teil bewusst weggelassen, kommt im Konzept-Termin). Vergleichs-PDFs sollen in den OneDrive-Mandantenordner.
 - **Agent**: PDFs über Claude in Chrome in OneDrive hochgeladen: eigenes Datei-Feld in die OneDrive-Seite eingefügt, `file_upload`, dann Hineinziehen per DataTransfer simuliert. Funktioniert, umgeht die 1-MB-/Base64-Grenze des Connectors. Anleitung im Skill `kfz-vergleich` (Abschnitt 10) und `agent/README.md`.
+
+## 2026-12-08/09
+
+- **Agent** (Projekt-Thread): Kostenabschätzung für Pay-As-You-Go mit Preisen vom 08.12. (Container Apps: 180.000 vCPU-s + 360.000 GiB-s + 2 Mio. Anfragen pro Monat frei, danach 0,000024 $/vCPU-s aktiv und 0,000003 $/GiB-s; SQL Free Offer bleibt bei jedem Abo-Typ dauerhaft frei). Ergebnis: Normalbetrieb 0 €, Worst Case Container App rund um die Uhr wach ≈ 14 $ ≈ 12–13 € netto/Monat.
+- **Hugo + Agent** (Portal über den Browser der Claude-App, 09.12.): Abo `b349b1a4-…` von Testversion auf **Pay-As-You-Go** umgestellt, Supportplan **Basic** (kostenlos). Zahlungsmethode hat Hugo bestätigt. Microsoft-Bestätigungsmail „Willkommen bei Ihrem Azure Pay-as-You-Go-Konto“ am 09.12. eingegangen. Hinweis: Die Upgrade-Seite blieb beim ersten Versuch im Claude-Browser leer, beim zweiten Laden ging es. Nicht den Weg über `signup.azure.com` nehmen, der legt ein **neues** Abo an.
+- **Agent** (Portal, 09.12.): Budget `budget-hf-crm-5eur` angelegt: monatlich 5 €, Warnungen Ist 50 %, Ist 100 %, Prognose 100 %, Empfänger Hugos Geschäftsadresse. Klickpfad: Abonnement → Kostenverwaltung → Budgets → Hinzufügen. O1 + O8 erledigt.
