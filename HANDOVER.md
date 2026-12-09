@@ -41,8 +41,8 @@ Stand: 2026-12-08 · Repo `HugoFigueiras-hfconsult/hf-crm`, Branch `main` · ers
 | Was | Frist | Wer |
 |---|---|---|
 | Wiedervorlage **O10** (Erstinformation/Datenschutzhinweise) + **O11** (Aufzeichnung, § 18a FinVermV) | seit 07.12. fällig | Agent erinnert, Hugo entscheidet |
-| **O1** Azure-Testversion → Pay-As-You-Go, sonst werden Ressourcen deaktiviert | **11.12.2026** | Hugo |
-| **O8** Budget-Alarm 5 € (vor der Umstellung) | mit O1 | Hugo |
+| ~~O1~~ Azure-Testversion → Pay-As-You-Go | ✅ 09.12.2026 erledigt | – |
+| ~~O8~~ Budget-Alarm 5 € (`budget-hf-crm-5eur`) | ✅ 09.12.2026 erledigt | – |
 | Offene Mandantenaufgaben | laut Profilen | Agent liest alle `Profil *.md` unter `Dokumente/VVO Finance/Mandanten/` und nennt Fälliges |
 
 ## Nächste Schritte

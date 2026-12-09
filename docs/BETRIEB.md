@@ -106,7 +106,7 @@ Enthält DAB-Fehler (z. B. ungültige Config, SQL-Fehler) und Caddy-Startmeldung
 |---|---|---|
 | **Client Secret** `hf-crm-mcp` | läuft ab **2028-11-11** | Entra Admin Center → App-Registrierungen → `hf-crm-mcp` → Zertifikate & Geheimnisse → neues Secret (**Wert** kopieren) → claude.ai: Connector löschen + neu anlegen (Client-ID `c3f40bf1-158a-4fff-8c08-de80976c7875`, URL `https://mcp.hf-consult.de/mcp`) → altes Secret löschen → Ablaufdatum ins LOG |
 | **TLS-Zertifikat** `mcp.hf-consult.de` | bis 13.05.2027, **erneuert sich automatisch** | Voraussetzung: CNAME `mcp` + TXT `asuid.mcp` bei INWX bleiben bestehen |
-| **Testversion → Pay-As-You-Go** | bis **11.12.2026** (O1) | Hugo im Portal. Vorher Budget-Alarm (O8): `BUDGET_EMAIL=… ./infra/01-budget.sh` |
+| ~~Testversion → Pay-As-You-Go~~ | ✅ 2026-12-09 | Portal: Abonnement → Upgrade → Supportplan Basic → Zahlungsmethode bestätigen (Hugo). Budget-Alarm im Portal: Abonnement → Budgets → Hinzufügen (alternativ `infra/01-budget.sh`) |
 | **DAB-Version** | gelegentlich | neue Version auf MCR/NuGet prüfen, `DAB_TAG` im Dockerfile ändern, lokal `dab validate`, bauen, ausrollen |
 | **INWX** | einmalig | Zwei-Faktor-Anmeldung aktivieren (DNS = Mail-Verkehr) |
 
