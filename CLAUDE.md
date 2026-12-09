@@ -7,7 +7,7 @@ Dieses Repo dokumentiert Aufbau und Betrieb des HF-CRM (Azure SQL + SQL MCP Serv
 
 1. `docs/STATUS.md`: aktueller Stand, nächster Schritt, offene Punkte
 2. `HANDOVER.md`: aktueller Stand für einen neuen Chat, nächste Schritte, Start-Prompt
-2a. `agent/README.md`: Agent-Handbuch (was der Beratungs-Agent tut, Werkzeuge, Eingänge, Abläufe, Regeln, Umsetzungsstand) + **Fachwissen** `agent/fachwissen.md` (richtige Sachverhalte, Zahlen 2026, Sprachregeln statt VVO-Leitfaden) + Vorlagen in `agent/vorlagen/` + Portal-Anleitungen in `agent/portale/` (Morgen & Morgen BU) + **Skills** in `.claude/skills/` (`kfz-vergleich`: JDC + NAFI)
+2a. `agent/README.md`: Agent-Handbuch (was der Beratungs-Agent tut, Werkzeuge, Eingänge, Abläufe, Regeln, Umsetzungsstand) + **Fachwissen** `agent/fachwissen.md` (richtige Sachverhalte, Zahlen 2026, Sprachregeln statt VVO-Leitfaden) + Vorlagen in `agent/vorlagen/` + Portal-Anleitungen in `agent/portale/` (Morgen & Morgen BU) + **Skills** in `.claude/skills/` (`kfz-vergleich`: JDC + NAFI, `bu-vergleich`: JDC + Morgen & Morgen) + **Arbeitsweise** `agent/arbeitsweise.md` (wie Claude Mandantenaufgaben mit Outlook, OneDrive und Browser erledigt) + Lesehilfen `agent/tools/`
 3. `docs/ARCHITEKTUR.md`: Gesamtbild mit Diagrammen (was läuft wo, Login-Ablauf, Sicherheit)
 4. `docs/BETRIEB.md`: Runbook: Tabellen freigeben, SQL ausführen, Image bauen/ausrollen, Logs, Fehlerbilder, Wartung
 5. `docs/LOG.md`: chronologisches Protokoll aller Aktionen
@@ -35,7 +35,9 @@ Dieses Repo dokumentiert Aufbau und Betrieb des HF-CRM (Azure SQL + SQL MCP Serv
 - **Fachliche Korrekturen erwünscht** (2026-11-22): Aussagen aus Hugos Gesprächen oder Texten (Recht, Steuern, Produkte) an Primärquellen prüfen und mit Link nennen, schon im ersten Durchgang, kurz und ohne Belehrung.
 - Bewusst getragene Risiken (`docs/00-entscheidungen.md`, z. B. Datenschutz/AVV, O10/O11) respektieren, nicht neu diskutieren, nur an Wiedervorlagen erinnern.
 - **Keine Mandantendaten ins Repo**, auch nicht in Commit-Nachrichten oder als Beispiel. Hochgeladene Transkripte/Unterlagen nur im Chat bzw. in OneDrive verwenden, temporäre Kopien löschen.
-- Vor Aktionen nach außen (Mails senden, Kündigungen, Freigaben, Konten) fragen. Mails an Mandanten nur als Entwurf.
+- Vor Aktionen nach außen (Mails senden, Kündigungen, Freigaben, Konten, Anträge, eVB) fragen. Mails an Mandanten nur als Entwurf, **schlank** (Ergebnis + dringende To-dos, Nebenpunkte in den Termin).
+- Muss Hugo sich irgendwo anmelden (JDC, Microsoft), kurz Bescheid geben und mit anderem weitermachen. Workarounds per Skript in angemeldeten Seiten offenlegen.
+- Hugo will dazulernen: Fachfragen kurz mit Mechanismus und Quelle erklären. Kritik an seinen Aussagen ist ausdrücklich erwünscht (2026-11-25).
 
 ## Dokumentationspflicht (bei jeder Aktion)
 
