@@ -12,7 +12,7 @@ Nicht ohne neuen Grund neu diskutieren. Neue Entscheidungen unten anhängen (Dat
 | Power Apps / Lists / Dataverse for Teams | Verworfen | Lists keine echte DB; Dataverse for Teams: keine neuen Umgebungen ab 15.11.2026 |
 | Blaze SQL / Composio | Verworfen | 150–800 $/Monat bzw. zusätzlicher Dienstleister für Mandantendaten |
 | Claude-Plan | Max (privat, Consumer Terms) bleibt vorerst | Team-Plan (AVV) bewusst später (spätestens volle Selbstständigkeit Ende 2027). Hugo trägt Risiko bewusst |
-| Copilot | M365 Copilot Business vorhanden | Claude-Modelle in Copilot (Anthropic-Subprozessor) aktiviert, Rollout ab 07.01.2027. Credits/Cowork **nicht** nutzen (teuer) |
+| ~~Copilot~~ | **Copilot Studio verworfen am 2026-12-24** (siehe Nachträge). Ursprünglich: M365 Copilot Business vorhanden | Claude-Modelle in Copilot (Anthropic-Subprozessor) aktiviert, Rollout ab 07.01.2027. Credits/Cowork **nicht** nutzen (teuer) |
 
 ## Nachträge
 
@@ -49,3 +49,5 @@ Nicht ohne neuen Grund neu diskutieren. Neue Entscheidungen unten anhängen (Dat
 | 2026-11-25 | Datenmodell v1 | 10 Tabellen als VORSCHLAG (`db/migrations/001_init.sql`): Prüfregeln für Auswahlwerte (ohne Umlaute), GUID-Schlüssel, ein Block ohne `GO` (läuft im Portal-Abfrage-Editor), idempotent | Agent. Neue Auswahlwerte = neue Migration. **Freigegeben von Hugo am 25.11.** |
 | 2026-11-25 | Mandant = Haushalt | Ein Mandant ist die Einheit mit einem OneDrive-Ordner, meist der Haushalt. Zweite Person eines Paares im Profil, eigene Tabelle `Person` erst bei Bedarf | Hugo bestätigt (Entscheidung 2 in `02-schema.md`) |
 | 2026-11-25 | Artefakt-Vorlage | Bau durch Fable 5.2 (xhigh effort) als Unteragent, mit Empfehlungs-Folie zum Anschauen (Hugo entscheidet danach) | Hugo |
+| 2026-12-24 | **Kein eigener Agent, Steuerung aus dem Claude-Projekt** | Hugo steuert die Arbeit für HF Consult aus dem Claude-Projekt „HF-Consult“. Es wird kein separater Agent gebaut. **Copilot Studio (Phase 6)** und **Telegram-Bot mit Cloudflare Worker (Phase 7)** entfallen. „Der Agent“ in der Doku meint ab jetzt Claude in diesem Projekt | Hugo. Der Weg ist erprobt: Vergleiche, Vertragscheck, Mail-Entwurf und Profil entstanden bereits im Projekt. Weniger Technik, keine zusätzlichen Zugänge und Secrets |
+| 2026-12-24 | **Azure-Datenbank zurückgestellt** | Datenbank, MCP-Server und Connector HF-CRM bleiben unverändert stehen, werden aber vorerst nicht weiter ausgebaut. `001_init.sql` wird **nicht** ausgeführt. Gedächtnis bleibt das **Profil je Mandant im OneDrive**. Das Datenmodell v1 bleibt freigegeben und gilt, falls die Datenbank doch kommt | Vorschlag Claude, von Hugo bestätigt. **Wieder aufnehmen, wenn** (a) Hugo über viele Mandanten hinweg suchen will oder (b) Fristen automatisch überwacht werden sollen und die Profile dafür nicht mehr reichen. Abbau in Azure ist nicht entschieden und braucht Hugos ausdrückliches Ja |

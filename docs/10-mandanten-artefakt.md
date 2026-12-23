@@ -1,5 +1,7 @@
 # Mandanten-Artefakt: ein Artefakt je Mandant
 
+> **Seit 2026-12-24:** Die Datenbank ist zurückgestellt. „DB“ und Tabellennamen meinen bis auf Weiteres die Profil-Datei im OneDrive, „der Agent“ meint Claude im Projekt. Übersetzung: `agent/README.md` Abschnitt 3.
+
 Stand 2026-11-25 · **Vorlage v1 gebaut (Fable 5.2, xhigh), Hugo prüft** · Vorlage: `dashboard/mandant-vorlage.html`, Beschreibung `dashboard/README.md`, zum Anschauen: [Artefakt „Mandanten-Artefakt Vorlage“](https://claude.ai/artifact/6cMyozFZmAAhsVzit74XuZ) (privat, nur Hugo)
 
 ## Ziel (Hugo, 2026-11-25)
@@ -70,4 +72,4 @@ Hugo möchte die wichtigsten Zahlen und Argumente während der Beratung vor Auge
 
 ## Abgrenzung
 
-Phase 8 (`docs/07-dashboard.md`) ist ein **Berater-Dashboard** über alle Mandanten (nur Hugo, live aus der DB). Das Mandanten-Artefakt hier ist etwas anderes.
+Phase 8 (`docs/07-dashboard.md`) ist ein **Berater-Dashboard** über alle Mandanten (nur Hugo, live aus der DB), seit 24.12. zurückgestellt. Das Mandanten-Artefakt hier ist etwas anderes.

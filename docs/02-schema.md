@@ -1,5 +1,7 @@
 # Phase 3 – DB-Schema
 
+> ⏸ **Zurückgestellt (Hugo, 2026-12-24):** `001_init.sql` vorerst **nicht ausführen**. Gedächtnis ist das Profil je Mandant im OneDrive (`agent/README.md` Abschnitte 3 und 9). Das Datenmodell bleibt freigegeben, falls die Datenbank doch kommt. Alles zu Copilot und Telegram unten ist verworfen.
+
 **Status: ✅ Datenmodell v1 FREIGEGEBEN (Hugo, 2026-11-25)** in `db/migrations/001_init.sql`, noch **nicht ausgeführt**. Tabellen und Auswahlwerte: Abschnitt „Entitäten“ unten. Der Tabellenentwurf aus `docs/HANDOVER-2026-11-11.md` ist ungültig.
 Noch **keine** Migration; DAB hat nur den Platzhalter `Verbindungstest`.
 

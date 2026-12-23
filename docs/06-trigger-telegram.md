@@ -1,6 +1,6 @@
 # Phase 7 – Claude-Routine + Telegram-Trigger
 
-Status: ⬜ offen. Erst nach Phase 5 (Connector läuft).
+Status: ❌ **verworfen (Hugo, 2026-12-24).** Kein Telegram-Bot, kein Cloudflare Worker, siehe `00-entscheidungen.md`. Nichts davon wurde gebaut. Wiederkehrende Aufgaben (z. B. Fristen-Check) laufen bei Bedarf als geplante Aufgabe im Claude-Projekt. Der Text bleibt nur zum Nachlesen.
 
 | # | Schritt | Detail | Status |
 |---|---|---|---|

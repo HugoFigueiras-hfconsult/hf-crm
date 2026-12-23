@@ -1,5 +1,7 @@
 # Update-Termin: Ablauf, Vorbereitung, Artefakte
 
+> **Seit 2026-12-24:** Die Datenbank ist zurückgestellt. „DB“ und Tabellennamen meinen bis auf Weiteres die Profil-Datei im OneDrive, „der Agent“ meint Claude im Projekt. Übersetzung: `agent/README.md` Abschnitt 3.
+
 Stand 2026-11-12 · Mit Hugo abgestimmt · Arbeitsanweisung für den Agenten (Vorbereitung + Nachbereitung) und Leitfaden für Hugo im Termin.
 Datenmodell dazu: `docs/02-schema.md`. Anrede Mandanten: immer „Du“.
 
@@ -48,7 +50,7 @@ Bis 25.11. galten zwei Artefakte (Mandantenansicht + Berater-Ansicht). Jetzt: **
 - **Pro Mandant genau ein Artefakt, kein neues pro Termin.** Der Agent aktualisiert es (gleiche Adresse, neue Version). Verläufe (Depot, Termine) wachsen darin mit.
 - Adresse in `Mandant.ArtefaktUrl`. Vor dem Aktualisieren liest der Agent die bestehende Version und baut darauf auf.
 - **Kein Link an den Mandanten**, kein PDF des Artefakts. Der Mandant bekommt nach dem Termin die Mail mit den Unterlagen (Vergleiche, Angebote).
-- Später möglich (Phase 8): ein Berater-Dashboard über alle Mandanten, das live aus der DB lädt. Das ist etwas anderes als das Mandanten-Artefakt.
+- Zurückgestellt (Phase 8): ein Berater-Dashboard über alle Mandanten, das live aus der DB lädt. Das ist etwas anderes als das Mandanten-Artefakt.
 
 ## Depot (FNZ Bank)
 

@@ -1,4 +1,18 @@
-# HF-CRM – Architektur (Stand 2026-11-12)
+# HF-CRM – Architektur (Stand 2026-12-24)
+
+## 0. So wird heute gearbeitet
+
+```mermaid
+flowchart LR
+    H["Hugo"] --> P["Claude-Projekt<br/>HF-Consult"]
+    P --> M["Outlook + OneDrive<br/>Mails, Unterlagen,<br/>Profil je Mandant"]
+    P --> B["Browser<br/>JDC, NAFI,<br/>Morgen & Morgen"]
+    P --> A["Artefakt<br/>je Mandant"]
+    P --> R["Repo hf-crm<br/>Regeln, Fachwissen, Skills"]
+    P -. "zurückgestellt" .-> D[("Azure SQL<br/>+ MCP-Server")]
+```
+
+Die Datenbank ist seit 24.12.2026 **zurückgestellt**: Sie steht bereit, ist leer und wird für die Mandantenarbeit nicht gebraucht. **Alles ab Abschnitt 1 beschreibt diese zurückgestellte Technik.** Grund und Auslöser für die Wiederaufnahme: `docs/00-entscheidungen.md`.
 
 Kurz: **Claude fragt, Microsoft prüft, wer fragt, der Türsteher lässt nur Angemeldete durch, DAB übersetzt in SQL, die Datenbank antwortet.**
 Alles läuft in Hugos Azure-Abo im Tenant `hf-consult.de` (Region Germany West Central), Kosten 0 € im Normalbetrieb.
@@ -127,8 +141,9 @@ Datenbank-Änderungen: SQL-Datei in `db/migrations/` als Vorschlag → Hugo gibt
 | Alle Namen zentral | `infra/00-vars.sh` |
 | Was ist wann passiert | `docs/LOG.md` · Stand + nächster Schritt: `docs/STATUS.md` |
 
-## 6. Was noch fehlt
+## 6. Was fehlt, falls die Datenbank wieder aufgenommen wird
 
-1. **Schema** (Phase 3): Tabellen für Mandanten, Termine, Verträge … → dann echte Entities statt Platzhalter `Verbindungstest`.
-2. **Budget-Alarm** (O8) vor der Umstellung auf Pay-As-You-Go (11.12.2026).
-3. Copilot Studio (nur lesen), Routine/Telegram, Dashboard (Phasen 6–8).
+1. **Schema ausführen** (`001_init.sql`, freigegeben), dann echte Entities statt Platzhalter `Verbindungstest`.
+2. Profile aus dem OneDrive übernehmen, danach ggf. Berater-Dashboard (Phase 8).
+
+Copilot Studio (Phase 6) und Telegram (Phase 7) sind verworfen.
