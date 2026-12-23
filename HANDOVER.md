@@ -1,42 +1,38 @@
 # Handover → neuer Chat
 
-Stand: 2026-12-08 · Repo `HugoFigueiras-hfconsult/hf-crm`, Branch `main` · ersetzt den Stand vom 25.11.
+Stand: 2026-12-24 · Repo `HugoFigueiras-hfconsult/hf-crm`, Branch `main` · ersetzt den Stand vom 08.12.
 
 ## In einer Minute
 
-- **Ziel:** kein klassisches CRM, sondern **Gedächtnis + Verknüpfung** für Hugos Beratungs-Agenten neben JDC (Bestand), OneDrive (Dokumente) und Outlook. Alles dazu: **`agent/README.md`**.
-- **Technik:** Azure SQL (noch leer), MCP-Server `https://mcp.hf-consult.de/mcp` (Caddy + DAB 2.1.5), Claude-Connector **HF-CRM** verbunden. Datenmodell v1 **freigegeben** (25.11., Mandant = Haushalt), das SQL ist **noch nicht ausgeführt**.
-- **Hybridphase läuft produktiv:** Claude erledigt echte Mandantenaufgaben auf Zuruf:
+- **Richtung (Hugo, 24.12.):** Alles wird aus dem Claude-Projekt „HF-Consult“ gesteuert. **Kein eigener Agent**, kein Copilot Studio, kein Telegram-Bot. „Der Agent“ in der Doku meint Claude in diesem Projekt. Handbuch: **`agent/README.md`**.
+- **Gedächtnis:** Profil je Mandant als Markdown im OneDrive, neben JDC (Bestand), OneDrive (Dokumente) und Outlook.
+- **Technik zurückgestellt:** Azure SQL (leer), MCP-Server `https://mcp.hf-consult.de/mcp`, Connector HF-CRM. Bleibt stehen, wird nicht ausgebaut, `001_init.sql` **nicht** ausführen. Auslöser für die Wiederaufnahme: `docs/00-entscheidungen.md`.
+- **Läuft produktiv:** Claude erledigt echte Mandantenaufgaben auf Zuruf:
   - Mails und Anhänge in Outlook lesen, Antworten als **Entwurf**
   - Profil je Mandant als Markdown im OneDrive-Mandantenordner (`Profil <Vorname Nachname>.md`) lesen und fortschreiben
   - **Kfz-Vergleich** in JDC/NAFI und **BU-Vergleich** in Morgen & Morgen über Claude in Chrome rechnen, PDFs herunterladen und in OneDrive ablegen
   - Transkripte und Gegenangebote **fachlich prüfen** (Fehlaussagen mit Primärquelle)
 - **Wie Claude dabei arbeitet:** `agent/arbeitsweise.md`. Portal-Abläufe als Skills: `.claude/skills/kfz-vergleich/`, `.claude/skills/bu-vergleich/`. Fachwissen und Kennzahlen: `agent/fachwissen.md`.
 
-## Neuen Chat einrichten (Projekt)
+## Wo gearbeitet wird
 
-**Claude Code** (Desktop-App oder Terminal) im Ordner des Repos:
-- Skills in `.claude/skills/` werden automatisch geladen.
-- Nötig: Connector **Microsoft 365** (Outlook, OneDrive), Erweiterung **Claude in Chrome** in Hugos Edge, Connector **HF-CRM** (erst wichtig, wenn das Schema läuft), Websuche.
-- Push ins Repo nur mit Hugos GitHub-Konto (`docs/LOKALE-SESSION.md`).
+**Claude-Projekt „HF-Consult“** (Hauptweg): Das Repo ist verbunden, Hugo schreibt seine Aufgabe in den Projekt-Chat.
+- Nötig: Connector **Microsoft 365** (Outlook, OneDrive), ein Browser für die Portale (**Claude in Chrome** in Hugos Edge oder der eingebaute Browser der Claude-App, Hugo meldet sich an), Websuche.
+- **Nicht nötig:** Connector HF-CRM (zurückgestellt).
 
-**claude.ai-Projekt:**
-- Als Projektwissen mindestens: `CLAUDE.md`, `HANDOVER.md`, `docs/STATUS.md`, `agent/README.md`, `agent/arbeitsweise.md`, `agent/fachwissen.md`, `docs/09-neumandant.md`, `docs/08-update-termin.md`, `docs/10-mandanten-artefakt.md`, `agent/vorlagen/*` (am einfachsten das GitHub-Repo verbinden).
-- Die Skill-Ordner `kfz-vergleich` und `bu-vergleich` je als ZIP bei den Skills hochladen.
-- Connectors Microsoft 365, HF-CRM und Claude in Chrome aktivieren.
-- Kann der Chat nicht ins Repo pushen: Änderungen an der Doku als Text liefern und in einer Claude-Code-Session einpflegen.
+**Claude Code lokal** im Ordner des Repos: nur für Technikarbeit an Azure (`docs/LOKALE-SESSION.md`), derzeit nicht gebraucht.
 
 ## Lesereihenfolge
 
 1. `CLAUDE.md` (Regeln + Zusammenarbeit mit Hugo)
 2. `docs/STATUS.md` (Stand, **Fristen**, offene Punkte)
-3. `agent/README.md` (was der Agent tut, Werkzeuge, Abläufe, Regeln, Umsetzungsstand)
+3. `agent/README.md` (was Claude tut, Werkzeuge, Abläufe, Regeln, Umsetzungsstand)
 4. `agent/arbeitsweise.md` (wie Claude Mandantenaufgaben konkret erledigt)
 5. Skills `.claude/skills/*/SKILL.md`, `agent/fachwissen.md`
 6. `docs/02-schema.md`, `docs/08-update-termin.md`, `docs/09-neumandant.md`, `docs/10-mandanten-artefakt.md`
 7. Bei Technikarbeit: `docs/ARCHITEKTUR.md`, `docs/BETRIEB.md`, lokal zusätzlich `docs/LOKALE-SESSION.md`
 
-## Fällig (Stand 08.12.2026)
+## Fällig (Stand 24.12.2026)
 
 | Was | Frist | Wer |
 |---|---|---|
@@ -48,12 +44,13 @@ Stand: 2026-12-08 · Repo `HugoFigueiras-hfconsult/hf-crm`, Branch `main` · ers
 ## Nächste Schritte
 
 0. Fälliges oben ansprechen.
-1. **Mandantenarbeit in der Hybridphase** wie bisher (`agent/arbeitsweise.md`). Mandanten ohne Profil-Datei: Hugo fragen, ob Claude eins anlegt (aus Transkript und Unterlagen).
-2. **Schema ausführen:** Hugo führt `db/migrations/001_init.sql` im Portal-Abfrage-Editor aus (`docs/BETRIEB.md` Abschnitt 3, Weg A). Danach DAB-Entities in `dab/dab-config.json`, Platzhalter `Verbindungstest` entfernen, Image bauen und ausrollen, über den Connector testen. Mit erfundenen Testdaten starten. Dann die Profile aus OneDrive in `Mandant.Profil` übernehmen.
-3. **Artefakt-Vorlage v1** prüfen (Hugo): `dashboard/mandant-vorlage.html`, offene Fragen in `dashboard/README.md`, [Artefakt](https://claude.ai/artifact/6cMyozFZmAAhsVzit74XuZ). Kennzahlen-Faktenbox und Referentenansicht: `docs/10-mandanten-artefakt.md`.
-4. **Erste Routine:** Analyse-Nachbereitung mit einer echten Analyse als Testfall (Transkript → Profil, Aufgaben, Unterlagen-Mail-Entwurf). Whiteboard-Bild auslesen testen.
-5. **Weitere Skills**, sobald ein Fall kommt: z. B. GKV-Vergleich (KassenKompass in JDC), PHV/Hausrat (Mr. Money). Vorgehen wie bei Kfz/BU: am echten Fall erproben, dann als Skill festhalten.
-6. Danach: Update-Termin-Routinen, Themen-Radar (`docs/08-update-termin.md`).
+1. **Mandantenarbeit** wie bisher (`agent/arbeitsweise.md`). Mandanten ohne Profil-Datei: Hugo fragen, ob Claude eins anlegt (aus Transkript und Unterlagen).
+2. **Artefakt-Vorlage v1** prüfen (Hugo): `dashboard/mandant-vorlage.html`, offene Fragen in `dashboard/README.md`, [Artefakt](https://claude.ai/artifact/6cMyozFZmAAhsVzit74XuZ). Kennzahlen-Faktenbox und Referentenansicht: `docs/10-mandanten-artefakt.md`.
+3. **Analyse-Nachbereitung** mit einer echten Analyse als Testfall (Transkript → Profil, Aufgaben, Unterlagen-Mail-Entwurf). Whiteboard-Bild auslesen testen.
+4. **Weitere Skills**, sobald ein Fall kommt: z. B. GKV-Vergleich (KassenKompass in JDC), PHV/Hausrat (Mr. Money). Vorgehen wie bei Kfz/BU: am echten Fall erproben, dann als Skill festhalten.
+5. **Wiederkehrendes** (Fristen-Check über alle Profile, Terminvorbereitung, Themen-Radar aus `docs/08-update-termin.md`) bei Bedarf als geplante Aufgabe im Projekt. Hugo entscheidet, welche.
+
+Zurückgestellt: Schema ausführen, DAB-Entities, Berater-Dashboard. Verworfen: Copilot Studio, Telegram.
 
 ## Zusammenarbeit mit Hugo (wichtig)
 
@@ -77,14 +74,15 @@ Stand: 2026-12-08 · Repo `HugoFigueiras-hfconsult/hf-crm`, Branch `main` · ers
 
 - **Cloud-Session:** Azure-Login blockiert (AADSTS530035). SQL ausführen und Ausrollen nur durch Hugo (Portal/Cloud Shell) oder in einer lokalen Session (`docs/BETRIEB.md` Abschnitt 5).
 - **Lokale Session auf Hugos PC:** Stolpersteine in `docs/LOKALE-SESSION.md` Abschnitt 5 (u. a. `git push` braucht eigene `hosts.yml` + `GH_CONFIG_DIR`). Auf dem PC fehlen PDF-Werkzeuge: Lesehilfen `agent/tools/pdftxt.py`, `agent/tools/docxtxt.py`.
-- **Connector HF-CRM:** erster Aufruf nach Leerlauf bis ca. 25 s. Bei „Authorization failed“ in claude.ai neu verbinden.
+- **Connector HF-CRM** (zurückgestellt): erster Aufruf nach Leerlauf bis ca. 25 s. Bei „Authorization failed“ in claude.ai neu verbinden.
 - **Microsoft-365-Connector:** Text-Upload bis 1 MB, Datei-Update ersetzt den ganzen Inhalt, Mail-Entwürfe ohne Anhänge. PDFs per Browser hochladen (`agent/arbeitsweise.md` Abschnitt 5).
 - **Claude in Chrome:** nur Tabs in der Tab-Gruppe des Agenten. NAFI-Sitzung läuft nach 16 h ab, dann aus JDC neu öffnen.
 
 ## Start-Prompt (in den neuen Chat kopieren)
 
 ```
-Wir arbeiten am Repo HugoFigueiras-hfconsult/hf-crm (mein Beratungs-Agent, Hybridphase).
+Wir arbeiten im Projekt HF-Consult mit dem Repo HugoFigueiras-hfconsult/hf-crm.
+Alles wird von hier gesteuert, einen eigenen Agenten gibt es nicht, die Datenbank ist zurückgestellt.
 Lies zuerst CLAUDE.md und HANDOVER.md, dann docs/STATUS.md, agent/README.md und
 agent/arbeitsweise.md. Die Skills kfz-vergleich und bu-vergleich beschreiben die Portale.
 Erinnere mich an fällige Wiedervorlagen. Lies danach im OneDrive alle Profile unter

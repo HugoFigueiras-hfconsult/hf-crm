@@ -38,7 +38,7 @@ MCP_SCOPE="${MCP_URL}/access_as_user"           # Scope der Entra-App hf-crm-mcp
 
 # --- Entra -------------------------------------------------------------------
 ENTRA_APP_MCP=hf-crm-mcp          # App-Registrierung für Claude Custom Connector
-ENTRA_APP_COPILOT=hf-crm-copilot  # Service Principal für Copilot Studio (nur lesen)
+ENTRA_APP_COPILOT=hf-crm-copilot  # VERWORFEN 2026-12-24 (Copilot Studio), nie angelegt
 CLAUDE_REDIRECT_URI=https://claude.ai/api/mcp/auth_callback
 
 # --- Budget ------------------------------------------------------------------

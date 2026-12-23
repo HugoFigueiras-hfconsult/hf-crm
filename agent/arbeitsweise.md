@@ -1,8 +1,8 @@
-# Arbeitsweise in der Hybridphase: so arbeitet Claude mit Hugo
+# Arbeitsweise: so arbeitet Claude mit Hugo
 
-Stand 2026-12-08 · Zusammengefasst aus den echten Fällen vom 25./26.11.2026 (Kfz-Wechsel, BU-Gegenangebot, Transkript-Faktencheck). Keine Mandantendaten.
+Stand 2026-12-24 · Zusammengefasst aus den echten Fällen vom 25./26.11.2026 (Kfz-Wechsel, BU-Gegenangebot, Transkript-Faktencheck). Keine Mandantendaten.
 
-Diese Datei beschreibt, **wie** Claude heute Mandantenaufgaben erledigt, solange der Agent noch nicht gebaut ist. Die Abläufe für Kfz und BU stehen als Skills in `.claude/skills/`. Was fachlich stimmt, steht in `agent/fachwissen.md`.
+Diese Datei beschreibt, **wie** Claude Mandantenaufgaben erledigt. Gesteuert wird alles aus dem Claude-Projekt „HF-Consult“, ein eigener Agent kommt nicht (24.12.2026). Die Abläufe für Kfz und BU stehen als Skills in `.claude/skills/`. Was fachlich stimmt, steht in `agent/fachwissen.md`.
 
 ## 1. Grundablauf für jede Mandantenaufgabe
 

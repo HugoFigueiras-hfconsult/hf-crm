@@ -1,8 +1,8 @@
-# Agent-Handbuch: Hugos Beratungs-Agent
+# Handbuch: Claude in Hugos Beratung
 
-Stand 2026-11-25 · **Konzept, noch nicht gebaut.** Dieses Dokument bündelt alles, was der Agent wissen und beachten muss, und verweist auf die Detail-Dokumente. Mandantendaten stehen **nie** im Repo.
+Stand 2026-12-24 · **In Betrieb.** Hugo steuert alles aus dem Claude-Projekt „HF-Consult“, ein eigener Agent wird nicht gebaut (`docs/00-entscheidungen.md`, 2026-12-24). **„Der Agent“ meint hier und in allen anderen Dokumenten Claude in diesem Projekt.** Dieses Dokument bündelt alles, was Claude wissen und beachten muss, und verweist auf die Detail-Dokumente. Mandantendaten stehen **nie** im Repo.
 
-## 1. Wofür es den Agenten gibt
+## 1. Was Claude übernimmt
 
 Hugo arbeitet hauptsächlich in **JDC** (Jung, DMS & Cie.: Vertragsbestand, keine Schnittstelle). Der Agent übernimmt alles, was JDC nicht kann:
 
@@ -12,13 +12,13 @@ Hugo arbeitet hauptsächlich in **JDC** (Jung, DMS & Cie.: Vertragsbestand, kein
 - **Fristen und Konditionen** der Verträge im Blick behalten
 - Neumandanten durch **Analyse → Konzept → Fragerunde → Abschluss** begleiten
 
-Kein klassisches CRM, sondern eine Datenbank, die verknüpft und sich merkt.
+Kein klassisches CRM, sondern ein Gedächtnis, das verknüpft: heute das Profil je Mandant im OneDrive, eine Datenbank nur bei Bedarf.
 
 ## 2. Werkzeuge und Grenzen
 
 | Werkzeug | Wofür | Stand |
 |---|---|---|
-| Connector **HF-CRM** (`https://mcp.hf-consult.de/mcp`) | Datenbank: `describe_entities`, `read_records`, `create_record`, `update_record`, `aggregate_records`. **Kein Löschen, keine Tabellen anlegen** | ✅ verbunden (nur Platzhalter-Entity, Schema fehlt) |
+| Connector **HF-CRM** (`https://mcp.hf-consult.de/mcp`) | Datenbank: `describe_entities`, `read_records`, `create_record`, `update_record`, `aggregate_records`. **Kein Löschen, keine Tabellen anlegen** | ⏸ **zurückgestellt** (24.12.), leer. Für Mandantenarbeit nicht nötig |
 | Connector **Microsoft 365** | OneDrive/SharePoint: lesen, suchen, Ordner anlegen, verschieben, umbenennen, hochladen. Outlook: Kalender, Mail-**Entwürfe**. Teams | in claude.ai verbunden. ✅ 2026-11-25 mit echten Daten genutzt (Mails/Anhänge lesen, Ordner anlegen, Profile schreiben, Antwort-Entwürfe ohne Anhänge). Text-Upload bis 1 MB, PDFs per Browser (`agent/arbeitsweise.md` Abschnitt 5) |
 | Websuche | Themen-Radar (Markt, Gesetzesänderungen) | verfügbar |
 | Artefakte (claude.ai) | **ein** dauerhaftes Artefakt je Mandant, Hugo präsentiert es per Bildschirmfreigabe, ersetzt die VVO-Präsentation | Konzept (`docs/10-mandanten-artefakt.md`), Vorlage v1 mit Testdaten: `dashboard/mandant-vorlage.html` (Hugo prüft) |
@@ -30,8 +30,9 @@ Kein klassisches CRM, sondern eine Datenbank, die verknüpft und sich merkt.
 
 | Speicher | Heimat für |
 |---|---|
-| **HF-CRM-Datenbank** | Gedächtnis + Verknüpfungen: Markdown-**Profil** je Mandant, Termine mit Zusammenfassung, Ziele, Finanzstatus, Verträge (Fristen/Konditionen), Aufgaben, Depotstände, Themen-Radar, Formalia |
-| **OneDrive** | Originaldateien: Transkripte, Whiteboard-Bilder, Policen, Angebote, Screenshots |
+| **OneDrive, `Profil <Vorname Nachname>.md`** | Gedächtnis je Mandant: Kurzprofil, Termine mit Zusammenfassung, Ziele, Finanzstatus, Verträge (Fristen/Konditionen), Aufgaben, Depotstände, Formalia |
+| **OneDrive, Mandantenordner** | Originaldateien: Transkripte, Whiteboard-Bilder, Policen, Angebote, Screenshots |
+| ⏸ HF-CRM-Datenbank | zurückgestellt, leer |
 | **Outlook** | Termine und Mails |
 | **JDC** | Hugos Vertragsbestand |
 | **Repo** | nur Arbeitsanweisungen und Bauplan |
@@ -41,9 +42,20 @@ Kein klassisches CRM, sondern eine Datenbank, die verknüpft und sich merkt.
 2. letzte Termine, offene Aufgaben, Verträge mit Fristen, bei jeder Vorbereitung
 3. Rohmaterial (Transkripte, Policen) nur bei Bedarf über Links
 
-Voller Kontext entsteht durch gute **Nachbereitung**, nicht durch alles laden. Volltexte werden **nicht** über Claude in die DB kopiert (Claude müsste sie abschreiben).
+Voller Kontext entsteht durch gute **Nachbereitung**, nicht durch alles laden. Volltexte werden **nicht** abgeschrieben, sondern verlinkt.
 
-Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht“.
+**Übersetzung, solange die Datenbank zurückgestellt ist.** `docs/08`, `docs/09`, `docs/10` und `dashboard/README.md` nennen an vielen Stellen Tabellen. Gemeint ist dann:
+
+| In der Doku steht | Heute heißt das |
+|---|---|
+| „aus der DB lesen“, `Mandant`, `Mandant.Profil` | Profil-Datei des Mandanten lesen |
+| „in der DB anlegen“, „speichern“ | Profil-Datei fortschreiben |
+| `Termin`, `Ziel`, `Finanzstatus`, `Vertrag`, `Aufgabe`, `Formalie`, `Depotstand` | Abschnitt bzw. Tabelle im Profil, mit Datum |
+| `…Link`, `Mandant.ArtefaktUrl` | Link im Profil |
+| `Thema` (Themen-Radar) | gemeinsame Datei im OneDrive, wird angelegt, sobald der Radar startet |
+| „Fristen der nächsten 90 Tage“ | alle `Profil *.md` lesen und Fälliges nennen |
+
+Datenmodell, falls die Datenbank doch kommt: `docs/02-schema.md`.
 
 ## 4. Eingänge
 
@@ -75,7 +87,7 @@ Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht�
 | **Kfz-Vergleich** (Interessent in JDC anlegen, NAFI rechnen, Vergleich speichern, Ergebnis für Hugo aufbereiten) | Unterlagen da, Frist 30.11. bzw. Beitragserhöhung | Skill `.claude/skills/kfz-vergleich/SKILL.md` |
 | **BU-Vergleich / Gegenangebot prüfen** (M&M rechnen mit gleicher Rente und gleichem Endalter, PDF, Prüfung in den Mandantenordner) | Konzept oder Gegenangebot eines Mitbewerbers | Skill `.claude/skills/bu-vergleich/SKILL.md` |
 | **Transkript fachlich prüfen** (Fehlaussagen mit Primärquelle, auch ungefragt) | nach jedem Termin mit Transkript | `agent/arbeitsweise.md` Abschnitt 7, `agent/fachwissen.md` Abschnitt 10 |
-| **Jede Mandantenaufgabe in der Hybridphase** (Profil lesen, Eingänge, rechnen, ablegen, Profil fortschreiben, Entwurf, Lernen sichern) | immer | `agent/arbeitsweise.md` Abschnitt 1 |
+| **Jede Mandantenaufgabe** (Profil lesen, Eingänge, rechnen, ablegen, Profil fortschreiben, Entwurf, Lernen sichern) | immer | `agent/arbeitsweise.md` Abschnitt 1 |
 
 ## 6. Regeln für den Agenten
 
@@ -109,11 +121,13 @@ Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht�
 
 | Baustein | Stand |
 |---|---|
-| Infrastruktur (Azure SQL, MCP-Server, Login, Domain) | ✅ läuft |
-| Connector HF-CRM | ✅ verbunden, liest nur den Platzhalter |
-| Datenbank-Schema | 🟡 v1 **freigegeben** (Hugo, 25.11., Mandant = Haushalt), `db/migrations/001_init.sql` noch **nicht ausgeführt** |
-| DAB-Entities | ⬜ nach dem Schema |
-| Routinen (Vor-/Nachbereitung, wöchentlich) | ⬜ |
+| Infrastruktur (Azure SQL, MCP-Server, Login, Domain) | ⏸ steht bereit, zurückgestellt (24.12.) |
+| Steuerung aus dem Claude-Projekt | ✅ seit 08.12. in Benutzung, seit 24.12. der einzige Weg |
+| Connector HF-CRM | ⏸ zurückgestellt (liest nur den Platzhalter) |
+| Datenbank-Schema | ⏸ v1 freigegeben (25.11.), wird vorerst **nicht ausgeführt** |
+| DAB-Entities | ⏸ zurückgestellt |
+| Wiederkehrende Aufgaben (Terminvorbereitung, Fristen-Check) | ⬜ bei Bedarf als geplante Aufgabe im Projekt, Hugo entscheidet welche. Bis dahin auf Zuruf |
+| Copilot Studio, Telegram-Bot | ❌ verworfen (24.12.) |
 | Artefakt-Vorlagen | 🟡 Mandanten-Vorlage v1 gebaut (25.11., `dashboard/`), Hugo prüft. Je Mandant nur `DATEN` und Titel tauschen (`dashboard/README.md`) |
 | OneDrive-Struktur `Mandanten/` | 🟡 Hugo nutzt `Dokumente/VVO Finance/Mandanten/<Vorname Nachname>/` mit `Unterlagen Analyse/` und `Unterlagen Konzept/` (seit 2026-11-25, Altbestand wird per Copilot-Agent umsortiert). Abgleich mit Vorschlag in `docs/02-schema.md` offen |
 | Whiteboard auslesen | ⬜ ungetestet (.whiteboard-Datei kann der M365-Connector nicht lesen, Export als Bild nötig) |
@@ -123,10 +137,10 @@ Tabellen-Kandidaten gesamt: `docs/02-schema.md`, Abschnitt „Gesamtübersicht�
 | Morgen & Morgen (BU) per Claude in Chrome, PDF-Download | ✅ 2026-11-25 erprobt, als Skill `.claude/skills/bu-vergleich/SKILL.md` (seit 08.12.) |
 | Lesehilfen ohne Zusatzprogramme | ✅ `agent/tools/pdftxt.py` (PDF-Text), `agent/tools/docxtxt.py` (Word/Transkript) |
 
-## 9. Hybridphase (bis der Agent steht)
+## 9. Arbeitsalltag im Projekt (früher „Hybridphase“)
 
-- Hugo arbeitet seine Mandanten weiter. Claude entwirft auf Zuruf im Chat (z. B. Unterlagen-Mail, Vergleichslisten, Konzeptteile). **Wie Claude dabei konkret arbeitet** (Grundablauf, Outlook, OneDrive, Browser, Dateien rein/raus, Fachprüfung, Berichten): `agent/arbeitsweise.md`.
+- Hugo gibt Aufgaben im Projekt-Chat, Claude erledigt sie dort. Zum Beispiel entwirft Claude auf Zuruf Unterlagen-Mails, Vergleichslisten und Konzeptteile. **Wie Claude dabei konkret arbeitet** (Grundablauf, Outlook, OneDrive, Browser, Dateien rein/raus, Fachprüfung, Berichten): `agent/arbeitsweise.md`.
 - **Offene Mandantenaufgaben** stehen nur in den Profilen im OneDrive (Abschnitt „Offene Aufgaben“). Zu Beginn eines neuen Chats alle `Profil *.md` unter `Mandanten/` lesen und fällige Punkte nennen. Mandanten ohne Profil: Hugo darauf hinweisen.
-- **Profil vorläufig als Datei** (seit 2026-11-25): Solange es kein DB-Schema gibt, schreibt Claude das Mandantenprofil als Markdown `Profil <Vorname Nachname>.md` direkt in den OneDrive-Mandantenordner. Aufbau wie das spätere `Mandant.Profil`: Kurzprofil, Beruf/Einkommen, Familie, Hobbys/Risiken, Haltung zu Finanzen, Ziele, Finanzstatus, Verträge, **Was erklärt wurde** (mit Datum), Fachhinweise, offene Aufgaben. Gesundheit nur als Handlungsfolge. Der Agent liest diese Datei **zuerst**, bevor er zu einem Mandanten arbeitet, und übernimmt sie später in die DB.
-- **Rohmaterial jetzt schon ablegen:** Transkript und Whiteboard-Bild jedes Termins in den OneDrive-Ordner des Mandanten. So kann der Agent später rückwirkend Profile aufbauen.
-- **Erster Testfall:** die erste echte Analyse (Transkript liegt bei Hugo). Sobald Schema und Nachbereitung stehen, wird sie als Erstes eingelesen.
+- **Profil als Datei** (seit 2026-11-25, seit 24.12. der feste Speicherort): Claude schreibt das Mandantenprofil als Markdown `Profil <Vorname Nachname>.md` direkt in den OneDrive-Mandantenordner. Aufbau: Kurzprofil, Beruf/Einkommen, Familie, Hobbys/Risiken, Haltung zu Finanzen, Ziele, Finanzstatus, Verträge, **Was erklärt wurde** (mit Datum), Fachhinweise, offene Aufgaben. Gesundheit nur als Handlungsfolge. Der Agent liest diese Datei **zuerst**, bevor er zu einem Mandanten arbeitet, und schreibt sie danach fort.
+- **Rohmaterial jetzt schon ablegen:** Transkript und Whiteboard-Bild jedes Termins in den OneDrive-Ordner des Mandanten. So lassen sich Profile auch rückwirkend aufbauen.
+- **Erster Testfall:** die erste echte Analyse (Transkript liegt bei Hugo). Daran wird die Nachbereitung (Transkript → Profil, Aufgaben, Mail-Entwurf) erprobt.

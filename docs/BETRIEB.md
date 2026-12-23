@@ -1,5 +1,7 @@
 # Betrieb + Erweitern (Runbook)
 
+> ⏸ **Datenbank und MCP-Server sind seit 2026-12-24 zurückgestellt.** Nichts ausbauen oder abschalten ohne Hugos Auftrag. Abschnitte 2 bis 4 gelten erst wieder bei Wiederaufnahme, Abschnitte 9 und 10 (Fristen, Kosten) gelten weiter.
+
 Stand 2026-11-12. Für Hugo und für jede Agent-Session. Gesamtbild: `docs/ARCHITEKTUR.md`. Aktueller Stand: `docs/STATUS.md`.
 
 ## 1. Das Prinzip in drei Ebenen

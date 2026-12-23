@@ -1,5 +1,7 @@
 # Mandanten-Artefakt: Vorlage
 
+> **Seit 2026-12-24:** Die Datenbank ist zurückgestellt. „DB“ und Tabellennamen meinen bis auf Weiteres die Profil-Datei im OneDrive, „der Agent“ meint Claude im Projekt. Übersetzung: `agent/README.md` Abschnitt 3.
+
 Stand 2026-11-25 · 🟡 **Vorlage mit erfundenen Testdaten gebaut, wartet auf Hugos Blick** (Schritt 1 und 2 aus `docs/10-mandanten-artefakt.md`, „Umsetzung“)
 
 ## Zweck

@@ -1,6 +1,8 @@
 # Neue Mandanten: Prozess
 
-Stand 2026-11-25 · **Prozess komplett besprochen:** Rahmen, Analyse, Konzept, Fragerunde, Abschluss, Empfehlungen. Datenmodell v1 als Vorschlag: `docs/02-schema.md`, `db/migrations/001_init.sql`. Erst danach `db/migrations/001_init.sql` (Hugo: „wenn wir das alles durchgesprochen haben … dann schießen wir los“).
+> **Seit 2026-12-24:** Die Datenbank ist zurückgestellt. „DB“ und Tabellennamen meinen bis auf Weiteres die Profil-Datei im OneDrive, „der Agent“ meint Claude im Projekt. Übersetzung: `agent/README.md` Abschnitt 3.
+
+Stand 2026-11-25 · **Prozess komplett besprochen:** Rahmen, Analyse, Konzept, Fragerunde, Abschluss, Empfehlungen. Datenmodell v1 als Vorschlag: `docs/02-schema.md`, `db/migrations/001_init.sql`. (seit 24.12. zurückgestellt).
 
 Grundlagen für den Analyse-Teil (2026-11-20): Hugos Beschreibung, der VVO-Leitfaden „Analysegespräch“ (V1, 2024) und **ein** Transkript einer echten Analyse (Fokus Versicherungen, kaum Investment). Beide Dokumente liegen **nicht** im Repo (VVO-intern bzw. personenbezogen). Hier stehen nur allgemeine Erkenntnisse, keine Daten der beratenen Person.
 

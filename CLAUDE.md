@@ -1,18 +1,24 @@
 # CLAUDE.md – Arbeitsregeln für Agenten im Repo `hf-crm`
 
-Dieses Repo dokumentiert Aufbau und Betrieb des HF-CRM (Azure SQL + SQL MCP Server).
+Dieses Repo ist die Arbeitsgrundlage für Hugos Mandantenarbeit mit Claude (Regeln, Fachwissen, Vorlagen, Skills) und dokumentiert Aufbau und Betrieb des HF-CRM (Azure SQL + SQL MCP Server).
 **Es ist die einzige Quelle der Wahrheit.** Was nicht hier steht, ist nicht passiert.
+
+## Richtung (Hugo, 2026-12-24)
+
+- **Kein eigener Agent.** Alles wird aus dem Claude-Projekt „HF-Consult“ gesteuert. „Der Agent“ in der Doku meint Claude in diesem Projekt.
+- **Azure-Datenbank zurückgestellt:** nicht ausbauen, `001_init.sql` nicht ausführen, an Azure nichts ändern. Gedächtnis = `Profil <Vorname Nachname>.md` im OneDrive. Wo die Doku „DB“ sagt, gilt die Übersetzung in `agent/README.md` Abschnitt 3.
+- **Verworfen:** Copilot Studio (Phase 6), Telegram-Bot (Phase 7). Gründe: `docs/00-entscheidungen.md`.
 
 ## Orientierung (in dieser Reihenfolge lesen)
 
 1. `docs/STATUS.md`: aktueller Stand, nächster Schritt, offene Punkte
 2. `HANDOVER.md`: aktueller Stand für einen neuen Chat, nächste Schritte, Start-Prompt
-2a. `agent/README.md`: Agent-Handbuch (was der Beratungs-Agent tut, Werkzeuge, Eingänge, Abläufe, Regeln, Umsetzungsstand) + **Fachwissen** `agent/fachwissen.md` (richtige Sachverhalte, Zahlen 2026, Sprachregeln statt VVO-Leitfaden) + Vorlagen in `agent/vorlagen/` + Portal-Anleitungen in `agent/portale/` (Morgen & Morgen BU) + **Skills** in `.claude/skills/` (`kfz-vergleich`: JDC + NAFI, `bu-vergleich`: JDC + Morgen & Morgen) + **Arbeitsweise** `agent/arbeitsweise.md` (wie Claude Mandantenaufgaben mit Outlook, OneDrive und Browser erledigt) + Lesehilfen `agent/tools/`
+2a. `agent/README.md`: Agent-Handbuch (was Claude für Hugo tut, Werkzeuge, Eingänge, Abläufe, Regeln, Umsetzungsstand) + **Fachwissen** `agent/fachwissen.md` (richtige Sachverhalte, Zahlen 2026, Sprachregeln statt VVO-Leitfaden) + Vorlagen in `agent/vorlagen/` + Portal-Anleitungen in `agent/portale/` (Morgen & Morgen BU) + **Skills** in `.claude/skills/` (`kfz-vergleich`: JDC + NAFI, `bu-vergleich`: JDC + Morgen & Morgen) + **Arbeitsweise** `agent/arbeitsweise.md` (wie Claude Mandantenaufgaben mit Outlook, OneDrive und Browser erledigt) + Lesehilfen `agent/tools/`
 3. `docs/ARCHITEKTUR.md`: Gesamtbild mit Diagrammen (was läuft wo, Login-Ablauf, Sicherheit)
 4. `docs/BETRIEB.md`: Runbook: Tabellen freigeben, SQL ausführen, Image bauen/ausrollen, Logs, Fehlerbilder, Wartung
 5. `docs/LOG.md`: chronologisches Protokoll aller Aktionen
 6. `docs/00-entscheidungen.md`: warum etwas so ist (nicht neu diskutieren ohne neuen Grund)
-7. Die Phasen-Doku `docs/01-…` bis `docs/07-…` für den jeweiligen Schritt; `docs/08-update-termin.md` = Arbeitsanweisung für Terminvorbereitung/-nachbereitung (Ablauf, Artefakte, Depot, Themen-Radar); `docs/09-neumandant.md` = Prozess neue Mandanten (Analyse, Konzept, Fragerunde; Abschluss offen); `docs/10-mandanten-artefakt.md` = Ziel 1 Mandant = 1 Artefakt
+7. Die Phasen-Doku `docs/01-…` bis `docs/07-…` für den jeweiligen Schritt (3, 4, 5, 8 zurückgestellt, 6 und 7 verworfen); `docs/08-update-termin.md` = Arbeitsanweisung für Terminvorbereitung/-nachbereitung (Ablauf, Artefakte, Depot, Themen-Radar); `docs/09-neumandant.md` = Prozess neue Mandanten (Analyse, Konzept, Fragerunde; Abschluss offen); `docs/10-mandanten-artefakt.md` = Ziel 1 Mandant = 1 Artefakt
 8. `docs/LOKALE-SESSION.md`: Setup + Stolpersteine für die lokale Session auf Hugos Windows-PC (Azure-Login nur dort möglich)
 9. `HANDOVER-CLOUD.md` (ersetzt), `HANDOVER-LOKAL.md` (erledigt) und `docs/HANDOVER-2026-11-11.md`: historisch. **Der Schema-Entwurf im Handover vom 2026-11-11 ist ungültig, nicht verwenden.**
 
@@ -23,7 +29,7 @@ Dieses Repo dokumentiert Aufbau und Betrieb des HF-CRM (Azure SQL + SQL MCP Serv
 | Kosten | Ziel 0 €, Obergrenze 5 €/Monat. Budget-Alarm bei 5 €. Vor jeder neuen Ressource Kosten prüfen und in der Doku nennen |
 | SQL Free Offer | `free-limit-exhaustion-behavior = AutoPause`, nie „BillOverUsage“ |
 | Datensparsamkeit | ⏸ **Vorerst ausgesetzt (Hugo, 2026-11-12):** Datenschutz/AVV löst Hugo später mit einem Claude-Team-Account; bis dahin keine Datenschutz-Einschränkungen im Konzept. Danach neu bewerten. Ursprünglich: Gesundheitsdaten (BU/PKV) nie in DB-Feldern, die an Claude gehen |
-| Dokumente | Originaldateien (PDFs, Policen, **Transkripte**) → OneDrive, Ordner je Mandant. DB hält Zusammenfassung + Link (z. B. `Termin.TranskriptLink`). Volltexte **nicht** über Claude in die DB kopieren (Claude müsste sie abschreiben: Output-Tokens, Zeit, Kopierfehler). Entscheidung 2026-11-12, siehe `docs/02-schema.md` Entscheidung 5 |
+| Dokumente | Originaldateien (PDFs, Policen, **Transkripte**) → OneDrive, Ordner je Mandant. Das Profil hält Zusammenfassung + Link (später ggf. die DB, z. B. `Termin.TranskriptLink`). Volltexte **nicht** über Claude in die DB kopieren (Claude müsste sie abschreiben: Output-Tokens, Zeit, Kopierfehler). Entscheidung 2026-11-12, siehe `docs/02-schema.md` Entscheidung 5 |
 | Schema | Portabel: nur Standardtypen, keine Trigger/Funktionen/Stored Procedures, Logik im Agenten |
 | Schreibrechte Agent | Datensätze frei. **Schemaänderungen nur als Vorschlag** an Hugo (neue Datei `db/migrations/NNN_*.sql` mit Status „Vorschlag“) |
 | Secrets | Nie ins Repo. GitHub Secrets / Container-App-Secrets / Managed Identity |

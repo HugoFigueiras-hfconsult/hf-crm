@@ -1,6 +1,6 @@
 # Phase 6 – Copilot Studio (nur lesen)
 
-Status: ⬜ offen. Hängt an Schema (O3) und Phase 2.
+Status: ❌ **verworfen (Hugo, 2026-12-24).** Alles wird aus dem Claude-Projekt gesteuert, siehe `00-entscheidungen.md`. Nichts davon wurde gebaut. Der Text bleibt nur zum Nachlesen.
 
 | # | Schritt | Detail | Status |
 |---|---|---|---|
